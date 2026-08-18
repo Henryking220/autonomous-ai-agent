@@ -1,0 +1,818 @@
+{
+  "approval": {
+    "date": "2026-08-18",
+    "digest": "sha256:785f73c2ac970d89a4228a0e0c9162869248e807940e7ab708017744a4743f2f",
+    "reviewer": "project owner"
+  },
+  "backend": "github_issues",
+  "bindings": {
+    "audit": {
+      "digest": "sha256:3af3a4aadcd5e49a5fd42ce72156bcfc31cbafef88f39d5123d24b4965207021",
+      "path": ".zzzops/PROJECT_AUDIT.md"
+    },
+    "project": {
+      "digest": "sha256:275db323afe426ef746f0d40d15416cd897cc71e1f853ff13f59d6ccf289ddc5",
+      "path": ".zzzops/PROJECT.md"
+    }
+  },
+  "charter": {
+    "acceptance_criteria": [
+      "The agent can receive and store a defined goal.",
+      "It can break the goal into actionable tasks.",
+      "It can execute tasks using available tools and permissions.",
+      "It tracks completed and outstanding work.",
+      "It identifies when it is blocked or needs human input.",
+      "It does not make irreversible or out-of-scope decisions without approval.",
+      "The project can operate using free or available resources wherever possible."
+    ],
+    "beneficiaries": [
+      "The project owner, who wants a personal AI assistant capable of handling multi-step work with less manual supervision."
+    ],
+    "constraints": [
+      "Use free or available resources wherever possible.",
+      "Use only available tools and granted permissions.",
+      "Require approval for irreversible or out-of-scope decisions."
+    ],
+    "kpis": [
+      {
+        "baseline": "Not yet measured",
+        "cadence": "Per defined project goal",
+        "evidence": "Tracked task completion records for each defined project goal.",
+        "name": "Autonomous task completion",
+        "target": "At least 80% of tasks within each defined project goal complete without the owner manually directing each individual step.",
+        "why": "Measures reduced need for step-by-step owner direction."
+      }
+    ],
+    "non_goals": [
+      "Replace owner oversight for major or irreversible decisions.",
+      "Require paid AI-agent platforms."
+    ],
+    "outcome": "Build a free autonomous AI agent that can receive goals, break them into tasks, execute appropriate tasks using available tools, track progress, and continue until the goal is completed or human input is required.",
+    "precedence": "Safety, scope, and required human approval override autonomy and the task-completion KPI.",
+    "time_horizon": "Initial working prototype release.",
+    "unacceptable_tradeoffs": [
+      "Irreversible or out-of-scope action without approval.",
+      "Weakening safety, privacy, or authority boundaries to increase autonomy."
+    ],
+    "why_it_matters": "Turn ChatGPT into a practical semi-autonomous personal AI agent using free or available resources instead of paid AI-agent platforms."
+  },
+  "history": [
+    {
+      "actor": "ZzzOps initialization",
+      "change": "Created pending revision 1",
+      "date": "2026-08-18",
+      "reason": "Confirmed agent-generated draft; explicit policy review still required."
+    },
+    {
+      "actor": "project owner",
+      "change": "Reviewed policy revision 2",
+      "date": "2026-08-18",
+      "reason": "Approved: backend, git_review_release, execution_continuation, verification_testing, code_quality, dependencies_tooling, security_privacy_compliance, documentation_style, deployment_resources, automated_design, autonomy_approval_parallelism; source digest sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367."
+    }
+  ],
+  "initialized": true,
+  "policy": {
+    "evidence": [
+      {
+        "finding": "Repository Henryking220/autonomous-ai-agent exists, is public, uses main as its default branch, and the authenticated connector has admin, maintain, push, pull, and triage permissions.",
+        "id": "E-001",
+        "kind": "observed",
+        "source": "GitHub connector"
+      },
+      {
+        "finding": "The supplied outcome, acceptance criteria, KPI, resource constraint, and enabled bounded automated-design authority define the proposed project policy.",
+        "id": "E-002",
+        "kind": "proposed",
+        "source": "user-provided charter"
+      }
+    ],
+    "schema_version": 1,
+    "sections": [
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "github_issues",
+        "default_disposition": "changed",
+        "default_origin": "ZzzOps GitHub-only authority",
+        "default_provenance": {
+          "catalog_digest": "sha256:7568e05820aa0b895f3da193133d002d88f07b31d2bafcc58dcd17707b094e4e",
+          "default_id": "zzzops.policy.backend",
+          "schema_version": 1,
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "customized"
+        },
+        "exceptions": [],
+        "id": "backend",
+        "rationale": "The GitHub connector verified the repository and authenticated permissions; GitHub Issues is the canonical shared goal queue.",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "authority": "github_issues",
+          "capability_evidence": "GitHub connector verified public repository Henryking220/autonomous-ai-agent and authenticated admin, maintain, push, pull, and triage permissions on 2026-08-18.",
+          "fallback": "forbidden",
+          "repository_identity": "Henryking220/autonomous-ai-agent",
+          "tradeoffs": {
+            "github_issues": "shared native issue queue requiring GitHub access"
+          }
+        },
+        "source_ids": [
+          "E-001",
+          "E-002"
+        ],
+        "title": "Canonical goal backend",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Follow repository rules; otherwise use one branch per source-changing goal from the nearest authorized trunk and one Conventional Commit per verified sub-goal. Writable implementation waits until every dependency is complete; read-only investigation may prepare later work without claiming or starting it.",
+        "default_disposition": "accepted",
+        "default_origin": "ZzzOps first-release fallback",
+        "default_provenance": {
+          "default_id": "zzzops.policy.git_review_release",
+          "digest": "sha256:399e42d1d5b830cae78700f29cd319e19a42ee2de6b885a438d4eb65a5729c70",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Follow repository rules; otherwise use one branch per source-changing goal from the nearest authorized trunk and one Conventional Commit per verified sub-goal. Writable implementation waits until every dependency is complete; read-only investigation may prepare later work without claiming or starting it.",
+            "settings": {
+              "branch_base": "nearest_authorized_trunk",
+              "child_target": "nearest_parent_branch",
+              "commit_style": "conventional",
+              "commit_unit": "verified_subgoal",
+              "conversational_approval": "allowed_otherwise",
+              "dependency_base": "dependency_branch",
+              "execution_branch": "per_goal",
+              "merge_after_approval": "when_authorized",
+              "multiple_dependency_base": "reviewed_base_containing_all",
+              "parent_pseudo_trunk": true,
+              "pr_approval": "required_when_repository_requires_pr",
+              "pull_request_unit": "per_goal",
+              "read_only_dependency_investigation": "allowed_before_completion",
+              "review_gate": "human_after_checks",
+              "review_pending_dependency": "wait_for_completed_dependencies",
+              "review_state_reads_per_checkpoint": 1,
+              "shared_pull_request": "explicit_reviewed_override"
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "git_review_release",
+        "rationale": "replace with repository evidence or retain the labeled fallback",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "branch_base": "nearest_authorized_trunk",
+          "child_target": "nearest_parent_branch",
+          "commit_style": "conventional",
+          "commit_unit": "verified_subgoal",
+          "conversational_approval": "allowed_otherwise",
+          "dependency_base": "dependency_branch",
+          "execution_branch": "per_goal",
+          "merge_after_approval": "when_authorized",
+          "multiple_dependency_base": "reviewed_base_containing_all",
+          "parent_pseudo_trunk": true,
+          "pr_approval": "required_when_repository_requires_pr",
+          "pull_request_unit": "per_goal",
+          "read_only_dependency_investigation": "allowed_before_completion",
+          "review_gate": "human_after_checks",
+          "review_pending_dependency": "wait_for_completed_dependencies",
+          "review_state_reads_per_checkpoint": 1,
+          "shared_pull_request": "explicit_reviewed_override"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Git, review, and release",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Continue across actionable goals under reviewed dependency and resource policy, and incorporate newly captured goals at the next safe checkpoint.",
+        "default_disposition": "accepted",
+        "default_origin": "ZzzOps first-release fallback",
+        "default_provenance": {
+          "default_id": "zzzops.policy.execution_continuation",
+          "digest": "sha256:355449815f6f01590ff87380b2694c0f956fcfbccfc95cdc10dce1c00277f02f",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Continue across actionable goals under reviewed dependency and resource policy, and incorporate newly captured goals at the next safe checkpoint.",
+            "settings": {
+              "after_additive_capture": "resume_once_and_reprioritize",
+              "continue_while_actionable": true,
+              "cross_task": "require_explicit_harness_signal",
+              "execute_intent": "same_task_until_superseded",
+              "exhausted_handoff_retains_intent": true,
+              "human_unblock_watch": {
+                "enabled": false,
+                "max_blockers": 1,
+                "max_seconds": 180,
+                "notify_once": true,
+                "poll_seconds": 30,
+                "trigger": "disabled_for_unattended_execution"
+              },
+              "max_easy_wins": 2,
+              "new_goal_checkpoint": "next_safe_checkpoint",
+              "stop_reasons_clear_intent": [
+                "user_stop",
+                "pause",
+                "replacement_request",
+                "capture_only",
+                "required_authority",
+                "blocking_boundary"
+              ],
+              "triage_new_first": true
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "execution_continuation",
+        "rationale": "reduces babysitting without forcing sequential work when bounded parallelism is safe",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "after_additive_capture": "resume_once_and_reprioritize",
+          "continue_while_actionable": true,
+          "cross_task": "require_explicit_harness_signal",
+          "execute_intent": "same_task_until_superseded",
+          "exhausted_handoff_retains_intent": true,
+          "human_unblock_watch": {
+            "enabled": false,
+            "max_blockers": 1,
+            "max_seconds": 180,
+            "notify_once": true,
+            "poll_seconds": 30,
+            "trigger": "disabled_for_unattended_execution"
+          },
+          "max_easy_wins": 2,
+          "new_goal_checkpoint": "next_safe_checkpoint",
+          "stop_reasons_clear_intent": [
+            "user_stop",
+            "pause",
+            "replacement_request",
+            "capture_only",
+            "required_authority",
+            "blocking_boundary"
+          ],
+          "triage_new_first": true
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Execution and work continuation",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "high",
+        "decision": "Require artifact-appropriate observable evidence in small chunks; documentation and test cases need no recursive tests, while product behavior and reusable test infrastructure require direct verification.",
+        "default_disposition": "accepted",
+        "default_origin": "ZzzOps observable-work fallback",
+        "default_provenance": {
+          "default_id": "zzzops.policy.verification_testing",
+          "digest": "sha256:cbbbdae90cf35c3e6c44c7706545a74dcfb4628015759006f961c478434a6bf7",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Require artifact-appropriate observable evidence in small chunks; documentation and test cases need no recursive tests, while product behavior and reusable test infrastructure require direct verification.",
+            "settings": {
+              "artifact_verification": {
+                "documentation": "inspect_artifact_no_feature_test",
+                "product_runtime": "risk_proportionate_behavioral_probe",
+                "test_cases": "run_changed_tests_no_recursive_meta_test",
+                "test_harness": "focused_behavioral_regression"
+              },
+              "ci_deduplication": {
+                "failure": "inspect_logs_and_reprobe",
+                "local_probe": "smallest_unique_falsifiable_signal",
+                "required_ci": "inspect_exact_pr_head",
+                "skip_broad_local_when": "same_command_required_ci",
+                "unavailable": "durable_blocker"
+              },
+              "mode": "chunk_probe",
+              "test_bug": "capture_and_ask",
+              "widen": "as_relevant"
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "verification_testing",
+        "rationale": "prevents unobservable product changes and false confidence without manufacturing documentation or test meta-tests",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "artifact_verification": {
+            "documentation": "inspect_artifact_no_feature_test",
+            "product_runtime": "risk_proportionate_behavioral_probe",
+            "test_cases": "run_changed_tests_no_recursive_meta_test",
+            "test_harness": "focused_behavioral_regression"
+          },
+          "ci_deduplication": {
+            "failure": "inspect_logs_and_reprobe",
+            "local_probe": "smallest_unique_falsifiable_signal",
+            "required_ci": "inspect_exact_pr_head",
+            "skip_broad_local_when": "same_command_required_ci",
+            "unavailable": "durable_blocker"
+          },
+          "mode": "chunk_probe",
+          "test_bug": "capture_and_ask",
+          "widen": "as_relevant"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Verification and testing",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Preserve behavior unless a goal explicitly authorizes a behavior change.",
+        "default_disposition": "accepted",
+        "default_origin": "ZzzOps conservative fallback",
+        "default_provenance": {
+          "default_id": "zzzops.policy.code_quality",
+          "digest": "sha256:4b2b4ae12fd7e3aa45cec884b6e5efbfd1831b543f5a4610416e68fbd34b90e0",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Preserve behavior unless a goal explicitly authorizes a behavior change.",
+            "settings": {
+              "completion_self_review": "required_before_review_or_done",
+              "dead_code": "remove_only_if_evidenced_and_in_scope",
+              "dynamic_generated_vendor": "retain_without_proof",
+              "non_behavioral_only_without_feature_goal": true,
+              "record_clean_review": true,
+              "reverify_after_changes": true,
+              "review_scope": "goal_diff_tests_and_relevant_surroundings"
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "code_quality",
+        "rationale": "separates cleanup from product decisions",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "completion_self_review": "required_before_review_or_done",
+          "dead_code": "remove_only_if_evidenced_and_in_scope",
+          "dynamic_generated_vendor": "retain_without_proof",
+          "non_behavioral_only_without_feature_goal": true,
+          "record_clean_review": true,
+          "reverify_after_changes": true,
+          "review_scope": "goal_diff_tests_and_relevant_surroundings"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Code-quality and refactoring boundaries",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Use project-native tooling; do not hand-edit generated or dependency-owned files.",
+        "default_disposition": "changed",
+        "default_origin": "ZzzOps conservative fallback",
+        "default_provenance": {
+          "catalog_digest": "sha256:7c2ad762f1db25a1a2833da2490e6b398e09720221005242854ebf7d335f8eaf",
+          "default_id": "zzzops.policy.dependencies_tooling",
+          "schema_version": 1,
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "customized"
+        },
+        "exceptions": [],
+        "id": "dependencies_tooling",
+        "rationale": "Use available project-native tooling; no repository-specific tooling has yet been evidenced.",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "dependency_changes": "explicit_scope",
+          "generated_files": "source_or_generator_only",
+          "tooling": "project_native"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Dependencies, tooling, and generated artifacts",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Repository policy may tighten but never weaken ZzzOps safety and authority boundaries.",
+        "default_disposition": "accepted",
+        "default_origin": "immutable ZzzOps boundary",
+        "default_provenance": {
+          "default_id": "zzzops.policy.security_privacy_compliance",
+          "digest": "sha256:c6cfa8a6550c4b88693409cfd257d96371c80a104605e4771a17a9c18a63f55f",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Repository policy may tighten but never weaken ZzzOps safety and authority boundaries.",
+            "settings": {
+              "production_mutation": "explicit_authority",
+              "project_constraints": [],
+              "secrets": "never_expose"
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "security_privacy_compliance",
+        "rationale": "record applicable project constraints without making safety optional",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "production_mutation": "explicit_authority",
+          "project_constraints": [],
+          "secrets": "never_expose"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Security, privacy, secrets, and compliance",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Follow evidenced repository documentation, style, and user-communication conventions.",
+        "default_disposition": "changed",
+        "default_origin": "ZzzOps fallback overridden by repository or user evidence",
+        "default_provenance": {
+          "catalog_digest": "sha256:3f9f308edcf41a528c83ec1588c6045ce110ae8e388740b9c93ed6b6b916bf2a",
+          "default_id": "zzzops.policy.documentation_style",
+          "schema_version": 1,
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "customized"
+        },
+        "exceptions": [],
+        "id": "documentation_style",
+        "rationale": "No repository conventions have been evidenced; use the ZzzOps outcome-first fallback until they are established.",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "communication": {
+            "style": "outcome_first",
+            "technical_detail": "decision_risk_failure_or_request",
+            "user_action": "one_clear_action_with_reason_and_next_step"
+          },
+          "documentation": "repository_conventions",
+          "style": "repository_conventions"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Documentation and style",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Do not deploy without authority; choose bounded parallelism from the deterministic tracked-file repository size.",
+        "default_disposition": "accepted",
+        "default_origin": "ZzzOps conservative fallback",
+        "default_provenance": {
+          "default_id": "zzzops.policy.deployment_resources",
+          "digest": "sha256:bf3f7f39b5b59c139cd4314e24575694f2828b66679f1014360f9e96da91bc9f",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Do not deploy without authority; choose bounded parallelism from the deterministic tracked-file repository size.",
+            "settings": {
+              "delegate_wait_after_seconds": 60,
+              "deployment": "explicit_authority",
+              "resource_mode": "size_aware"
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "deployment_resources",
+        "rationale": "limits external impact and avoids multiplying large writable checkouts",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "delegate_wait_after_seconds": 60,
+          "deployment": "explicit_authority",
+          "resource_mode": "size_aware"
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Deployment, environment, and resources",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "enabled",
+        "default_disposition": "changed",
+        "default_origin": "ZzzOps bounded automated-design fallback",
+        "default_provenance": {
+          "catalog_digest": "sha256:d90cefdbd3d5d0e7822c2c5a5e3773054dcf50f4a95517de58a7bf5048ef7250",
+          "default_id": "zzzops.policy.automated_design",
+          "schema_version": 1,
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "customized"
+        },
+        "exceptions": [],
+        "id": "automated_design",
+        "rationale": "User explicitly authorized small, reversible, in-scope decisions while retaining approval gates for major, irreversible, or out-of-scope decisions.",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "decision_record": [
+            "alternatives",
+            "rationale",
+            "assumptions",
+            "falsifiable_validation_signal"
+          ],
+          "hard_stops": [
+            "product_scope",
+            "incompatible_public_contract",
+            "destructive_migration",
+            "external_spending",
+            "deployment",
+            "external_write",
+            "human_review",
+            "safety_authority",
+            "higher_authority"
+          ],
+          "insufficient_evidence": "durable_design_blocker",
+          "privacy_security": "unambiguously_risk_reducing_without_material_behavior_change",
+          "scope": "reversible_in_scope_implementation",
+          "selection_basis": [
+            "project_objectives",
+            "kpi_evidence",
+            "constraints",
+            "precedence"
+          ]
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Automated design authority",
+        "unresolved": []
+      },
+      {
+        "applicable": true,
+        "confidence": "medium",
+        "decision": "Interview adaptively during goal capture; execute unattended by persisting consequential questions as durable blockers; refill valuable bounded work; use up to three worktree workers below 100 MB and read-only workers otherwise.",
+        "default_disposition": "accepted",
+        "default_origin": "ZzzOps conservative fallback",
+        "default_provenance": {
+          "default_id": "zzzops.policy.autonomy_approval_parallelism",
+          "digest": "sha256:313c6e6aed0d267bfd1b2a640efad2be70fd8153f5a01ee16f4a62e2ab617abb",
+          "schema_version": 1,
+          "snapshot": {
+            "decision": "Interview adaptively during goal capture; execute unattended by persisting consequential questions as durable blockers; refill valuable bounded work; use up to three worktree workers below 100 MB and read-only workers otherwise.",
+            "settings": {
+              "blocker_interview": "capture_only",
+              "blocker_order": [
+                "safety_access_human",
+                "cross_goal_decisions",
+                "specification",
+                "technical_unknown"
+              ],
+              "capture_defaults": {
+                "confidence": "low",
+                "difficulty": "unknown",
+                "priority": "P2"
+              },
+              "claim_ttl_hours": 4,
+              "dependency_implementation_gate": "dependencies_done",
+              "execution_reports": {
+                "enabled": true
+              },
+              "max_workers": 3,
+              "parallelization": {
+                "at_or_above_threshold_mode": "read_only",
+                "below_threshold_mode": "worktrees",
+                "measurement": "existing_git_tracked_worktree_bytes",
+                "threshold_bytes": 104857600
+              },
+              "planning": {
+                "decompose_at": "L",
+                "max_depth": 3
+              },
+              "project_parallel_ceiling": "size_aware",
+              "read_only_dependency_investigation": true,
+              "refill": {
+                "allowed_categories": [
+                  "documentation",
+                  "tests",
+                  "code_quality_non_behavioral"
+                ],
+                "enabled": true,
+                "max_per_run": 3
+              },
+              "requirements_interview": {
+                "capture_depth": "standard",
+                "execution_questions": "durable_blockers_only",
+                "mode": "adaptive",
+                "stakeholder_model": "requesting_user_only"
+              },
+              "resource_reservations": {
+                "exclusive_prefixes": [
+                  "generated",
+                  "external"
+                ],
+                "exclusive_resources": [],
+                "mode": "conflict_tolerant"
+              },
+              "worktree_lifecycle": {
+                "abandoned_or_dirty": "forbidden",
+                "after_task": "remove_or_retain_clean_for_reuse",
+                "reuse_requires": [
+                  "clean_state",
+                  "reviewed_base",
+                  "new_goal_resources",
+                  "safe_branch_reassignment"
+                ]
+              }
+            }
+          },
+          "source": {
+            "revision": "47427eabb58d687254647e73f3562bc52320af732fa7dbd7e9d7afe9ab34375a",
+            "version": "2.0.1"
+          },
+          "status": "adopted"
+        },
+        "exceptions": [],
+        "id": "autonomy_approval_parallelism",
+        "rationale": "balances precise capture, unattended execution, authority, bounded valuable refill, and predictable repository resource cost",
+        "required": true,
+        "review": {
+          "approved": true,
+          "date": "2026-08-18",
+          "reviewed_digest": "sha256:344b04601c7dd260d83860ec348a0212f5c39eba062268cc0030516e9376e367",
+          "reviewer": "project owner"
+        },
+        "settings": {
+          "blocker_interview": "capture_only",
+          "blocker_order": [
+            "safety_access_human",
+            "cross_goal_decisions",
+            "specification",
+            "technical_unknown"
+          ],
+          "capture_defaults": {
+            "confidence": "low",
+            "difficulty": "unknown",
+            "priority": "P2"
+          },
+          "claim_ttl_hours": 4,
+          "dependency_implementation_gate": "dependencies_done",
+          "execution_reports": {
+            "enabled": true
+          },
+          "max_workers": 3,
+          "parallelization": {
+            "at_or_above_threshold_mode": "read_only",
+            "below_threshold_mode": "worktrees",
+            "measurement": "existing_git_tracked_worktree_bytes",
+            "threshold_bytes": 104857600
+          },
+          "planning": {
+            "decompose_at": "L",
+            "max_depth": 3
+          },
+          "project_parallel_ceiling": "size_aware",
+          "read_only_dependency_investigation": true,
+          "refill": {
+            "allowed_categories": [
+              "documentation",
+              "tests",
+              "code_quality_non_behavioral"
+            ],
+            "enabled": true,
+            "max_per_run": 3
+          },
+          "requirements_interview": {
+            "capture_depth": "standard",
+            "execution_questions": "durable_blockers_only",
+            "mode": "adaptive",
+            "stakeholder_model": "requesting_user_only"
+          },
+          "resource_reservations": {
+            "exclusive_prefixes": [
+              "generated",
+              "external"
+            ],
+            "exclusive_resources": [],
+            "mode": "conflict_tolerant"
+          },
+          "worktree_lifecycle": {
+            "abandoned_or_dirty": "forbidden",
+            "after_task": "remove_or_retain_clean_for_reuse",
+            "reuse_requires": [
+              "clean_state",
+              "reviewed_base",
+              "new_goal_resources",
+              "safe_branch_reassignment"
+            ]
+          }
+        },
+        "source_ids": [
+          "E-002"
+        ],
+        "title": "Autonomy, approvals, and parallelism",
+        "unresolved": []
+      }
+    ]
+  },
+  "repository": {
+    "identity": "Henryking220/autonomous-ai-agent",
+    "remote": "https://github.com/Henryking220/autonomous-ai-agent.git"
+  },
+  "revision": 2,
+  "schema_version": 1
+}
